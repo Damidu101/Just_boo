@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just_boo</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg-deep: #0e1116;
+    --bg-panel: #151a22;
+    --bg-panel-2: #1b212b;
+    --edge: #262e3a;
+    --text-main: #e7ecf3;
+    --text-dim: #8b96a8;
+    --accent: #5eead4;
+    --accent-dim: #2c675e;
+    --accent-2: #f0b429;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg-deep);
+    color: var(--text-main);
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1.6;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(94, 234, 212, 0.06), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(240, 180, 41, 0.05), transparent 40%);
+    min-height: 100vh;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%235eead4' stroke-width='1.6'/%3E%3Cline x1='16' y1='0' x2='16' y2='9' stroke='%235eead4' stroke-width='1.6'/%3E%3Cline x1='16' y1='23' x2='16' y2='32' stroke='%235eead4' stroke-width='1.6'/%3E%3Cline x1='0' y1='16' x2='9' y2='16' stroke='%235eead4' stroke-width='1.6'/%3E%3Cline x1='23' y1='16' x2='32' y2='16' stroke='%235eead4' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='1.4' fill='%235eead4'/%3E%3C/svg%3E") 16 16, auto;
+  }
+
+  a, button, .card, .copy-btn, .music-toggle {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpolygon points='6,4 6,26 12,20 16,27 19,25 15,18 24,18' fill='%23f0b429' stroke='%230e1116' stroke-width='1.2'/%3E%3C/svg%3E") 6 4, pointer;
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+  }
+
+  /* HERO */
+  .hero {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--edge);
+    margin-bottom: 40px;
+  }
+
+  .avatar {
+    width: 84px;
+    height: 84px;
+    border-radius: 14px;
+    background: linear-gradient(150deg, var(--accent-dim), var(--bg-panel));
+    border: 1px solid var(--edge);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--accent);
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .avatar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 6px);
+  }
+
+  .status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+    box-shadow: 0 0 8px var(--accent);
+    margin-right: 8px;
+  }
+
+  .hero-text h1 {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+
+  .hero-text .tag {
+    color: var(--text-dim);
+    font-size: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    display: flex;
+    align-items: center;
+  }
+
+  /* SECTIONS */
+  section { margin-bottom: 40px; }
+
+  .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .bio p {
+    font-size: 16px;
+    color: var(--text-main);
+    max-width: 62ch;
+  }
+
+  .bio p + p { margin-top: 12px; }
+
+  /* INTEREST GRID */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--bg-panel);
+    border: 1px solid var(--edge);
+    border-radius: 10px;
+    padding: 16px 18px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .card:hover {
+    border-color: var(--accent-dim);
+    transform: translateY(-2px);
+  }
+
+  .card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .card p {
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+
+  .highlight-card {
+    grid-column: span 2;
+    background: linear-gradient(120deg, rgba(94,234,212,0.08), var(--bg-panel));
+  }
+
+  .highlight-card h3 { color: var(--accent); }
+
+  /* SKILL BARS */
+  .skill-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .skill-row .name {
+    width: 130px;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 6px;
+    background: var(--bg-panel-2);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--edge);
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-dim), var(--accent));
+    border-radius: 4px;
+    width: 0%;
+    transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* CONNECT */
+  .connect-box {
+    background: var(--bg-panel);
+    border: 1px solid var(--edge);
+    border-radius: 12px;
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .connect-box .left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .discord-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #2c675e33;
+    border: 1px solid var(--edge);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .connect-box .handle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    color: var(--accent);
+  }
+
+  .connect-box .sub {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  .copy-btn {
+    background: transparent;
+    border: 1px solid var(--edge);
+    color: var(--text-main);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .copy-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  footer {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--edge);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+    text-align: center;
+  }
+
+  @media (max-width: 480px) {
+    .wrap { padding: 40px 18px 60px; }
+    .hero { gap: 16px; }
+    .avatar { width: 68px; height: 68px; font-size: 22px; }
+    .hero-text h1 { font-size: 24px; }
+    .highlight-card { grid-column: span 2; }
+    .skill-row .name { width: 100px; font-size: 13px; }
+  }
+
+  /* MUSIC TOGGLE */
+  .music-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--bg-panel);
+    border: 1px solid var(--edge);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    z-index: 50;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }  .music-toggle:hover {
+    border-color: var(--accent);
+    transform: scale(1.06);
+  }
+
+  .music-toggle.playing {
+    border-color: var(--accent);
+    box-shadow: 0 0 14px rgba(94, 234, 212, 0.35);
+  }
+
+  .music-toggle .bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 14px;
+  }
+
+  .music-toggle .bars span {
+    width: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    height: 4px;
+    opacity: 0.4;
+  }
+
+  .music-toggle.playing .bars span {
+    animation: bounce 0.9s ease-in-out infinite;
+  }
+
+  .music-toggle.playing .bars span:nth-child(1) { animation-delay: 0s; }
+  .music-toggle.playing .bars span:nth-child(2) { animation-delay: 0.2s; }
+  .music-toggle.playing .bars span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes bounce {
+    0%, 100% { height: 4px; opacity: 0.4; }
+    50% { height: 14px; opacity: 1; }
+  }
+
+  .music-panel {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .music-panel .music-toggle {
+    position: static;
+  }
+
+  .volume-wrap {
+    background: var(--bg-panel);
+    border: 1px solid var(--edge);
+    border-radius: 20px;
+    padding: 8px 14px 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    transform: translateX(8px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .volume-wrap.show {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  .volume-wrap .vol-icon {
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+
+  .volume-wrap input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 90px;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--bg-panel-2);
+    outline: none;
+    cursor: pointer;
+  }
+
+  .volume-wrap input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 6px rgba(94, 234, 212, 0.6);
+    cursor: pointer;
+  }
+
+  .volume-wrap input[type="range"]::-moz-range-thumb {
+    width: 13px;
+    height: 13px;
+    border: none;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 6px rgba(94, 234, 212, 0.6);
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<div class="music-panel">
+  <div class="volume-wrap" id="volumeWrap">
+    <span class="vol-icon">🔉</span>
+    <input type="range" id="volumeSlider" min="0" max="100" value="18">
+  </div>
+  <div class="music-toggle" id="musicToggle" title="Play background music">
+    <div class="bars"><span></span><span></span><span></span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="avatar">JB</div>
+    <div class="hero-text">
+      <h1>Just_boo</h1>
+      <div class="tag"><span class="status-dot"></span>student · learning to build things</div>
+    </div>
+  </div>
+
+  <section class="bio">
+    <span class="label">// about</span>
+    <p>I'm Damidu — most people know me as <strong>Just_boo</strong>. Still in school, still figuring things out, but I keep myself busy with a mix of games, markets, and code.</p>
+    <p>Outside of that I mostly just relax and play games with friends whenever I get free time.</p>
+  </section>
+
+  <section>
+    <span class="label">// what I'm into</span>
+    <div class="grid">
+      <div class="card highlight-card">
+        <h3>⛏️ Minecraft</h3>
+        <p>My most-played game by far — building, survival, whatever mode is going.</p>
+      </div>
+      <div class="card">
+        <h3>📈 Trading</h3>
+        <p>Learning the basics, watching charts, figuring out how markets move.</p>
+      </div>
+      <div class="card">
+        <h3>💻 Web Dev</h3>
+        <p>Picking up HTML/CSS bit by bit — this page is part of that.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="label">// skill points</span>
+    <div class="skill-row">
+      <span class="name">Gaming</span>
+      <div class="bar-track"><div class="bar-fill" data-width="90"></div></div>
+    </div>
+    <div class="skill-row">
+      <span class="name">Minecraft</span>
+      <div class="bar-track"><div class="bar-fill" data-width="95"></div></div>
+    </div>
+    <div class="skill-row">
+      <span class="name">Trading</span>
+      <div class="bar-track"><div class="bar-fill" data-width="35"></div></div>
+    </div>
+    <div class="skill-row">
+      <span class="name">Web Dev</span>
+      <div class="bar-track"><div class="bar-fill" data-width="30"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="label">// find me</span>
+    <div class="connect-box">
+      <div class="left">
+        <div class="discord-icon">🎮</div>
+        <div>
+          <div class="handle">Just_bo0</div>
+          <div class="sub">Discord</div>
+        </div>
+      </div>
+      <button class="copy-btn" onclick="copyHandle(this)">Copy username</button>
+    </div>
+  </section>
+
+  <footer>
+    built by Just_boo
+  </footer>
+
+</div>
+
+<script>
+  // animate skill bars on load
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.bar-fill').forEach(bar => {
+      const w = bar.getAttribute('data-width');
+      setTimeout(() => { bar.style.width = w + '%'; }, 200);
+    });
+  });
+
+  function copyHandle(btn) {
+    navigator.clipboard.writeText('Just_bo0').then(() => {
+      const original = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = original; }, 1500);
+    });
+  }
+
+  // --- Ambient background music (generated in-browser, no audio file needed) ---
+  let audioCtx = null;
+  let masterGain = null;
+  let musicPlaying = false;
+  let noteTimer = null;
+
+  const scale = [220.00, 246.94, 293.66, 329.63, 392.00, 440.00, 523.25]; // A minor pentatonic-ish, slow calm feel
+  let noteIndex = 0;
+
+  function initAudio() {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = (document.getElementById('volumeSlider').value / 100) * 1.4;
+
+    // gentle delay for a soft ambient trail
+    const delay = audioCtx.createDelay();
+    delay.delayTime.value = 0.55;
+    const feedback = audioCtx.createGain();
+    feedback.gain.value = 0.35;
+    const delayFilter = audioCtx.createBiquadFilter();
+    delayFilter.type = 'lowpass';
+    delayFilter.frequency.value = 1800;
+
+    masterGain.connect(delay);
+    delay.connect(delayFilter);
+    delayFilter.connect(feedback);
+    feedback.connect(delay);
+    delay.connect(audioCtx.destination);
+    masterGain.connect(audioCtx.destination);
+  }
+
+  function playNote(freq) {
+    const t = audioCtx.currentTime;
+
+    const osc = audioCtx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+
+    const osc2 = audioCtx.createOscillator();
+    osc2.type = 'triangle';
+    osc2.frequency.value = freq / 2;
+
+    const noteGain = audioCtx.createGain();
+    noteGain.gain.setValueAtTime(0, t);
+    noteGain.gain.linearRampToValueAtTime(0.5, t + 1.2);   // slow attack
+    noteGain.gain.linearRampToValueAtTime(0, t + 3.5);      // slow release
+
+    osc.connect(noteGain);
+    osc2.connect(noteGain);
+    noteGain.connect(masterGain);
+
+    osc.start(t);
+    osc2.start(t);
+    osc.stop(t + 3.6);
+    osc2.stop(t + 3.6);
+  }
+
+  function scheduleLoop() {
+    // pick a gently wandering note from the scale — slow tempo
+    noteIndex = (noteIndex + (Math.random() > 0.5 ? 1 : -1) + scale.length) % scale.length;
+    playNote(scale[noteIndex]);
+    noteTimer = setTimeout(scheduleLoop, 2200); // slow pace between notes
+  }
+
+  const toggleBtn = document.getElementById('musicToggle');
+  const volumeWrap = document.getElementById('volumeWrap');
+  const volumeSlider = document.getElementById('volumeSlider');
+
+  toggleBtn.addEventListener('click', () => {
+    if (!audioCtx) initAudio();
+
+    if (!musicPlaying) {
+      audioCtx.resume();
+      scheduleLoop();
+      musicPlaying = true;
+      toggleBtn.classList.add('playing');
+      toggleBtn.title = 'Pause background music';
+      volumeWrap.classList.add('show');
+    } else {
+      clearTimeout(noteTimer);
+      musicPlaying = false;
+      toggleBtn.classList.remove('playing');
+      toggleBtn.title = 'Play background music';
+      volumeWrap.classList.remove('show');
+    }
+  });
+
+  volumeSlider.addEventListener('input', () => {
+    const val = volumeSlider.value / 100;
+    if (masterGain) {
+      masterGain.gain.value = val * 1.4; // scaled so slider feels responsive
+    }
+  });
+</script>
+
+</body>
+</html>
